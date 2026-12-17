@@ -69,7 +69,7 @@ aside{gap:12px;padding:18px}#note{min-height:3em}
 <h2>모형을 발견한 다음, 부력체를 어떻게 전달할까?</h2>
 <p>구조에 쓸 수 있는 시간은 짧습니다. 사람이 수면을 살피는 동안 AI가 잠긴 위치를 찾고 로봇이 부력체를 보낸다면 어떨까요? 투명 수조와 찰흙 모형으로 이 과정을 나누어 실험했습니다.</p>
 <div class="study">
-<div><b>01　부력</b><h3>얼마나 붙여야 뜰까?</h3><p>공기 중 0.27 N이던 힘 센서 값이 물속에서 0.10 N으로 줄었습니다. 물이 모형을 약 0.17 N만큼 밀어 올린 셈입니다.</p><p>실험에서는 스티로폼이 없거나 한 조각일 때 가라앉았고, 두 조각(9 cm³)을 붙였을 때 떠올랐습니다. 초안의 질량과 부피로 계산한 예측과 달라 원인은 추가 확인이 필요합니다.</p><button data-test="0">두 조각 붙여 보기 ↗</button></div>
+<div><b>01　부력</b><h3>얼마나 붙여야 뜰까?</h3><p>공기 중 0.27 N이던 힘 센서 값이 물속에서 0.10 N으로 줄었습니다. 물이 모형을 약 0.17 N만큼 밀어 올린 셈입니다.</p><p>실험에서는 스티로폼이 없거나 한 조각일 때 가라앉았고, 두 조각(18 cm³)을 붙였을 때 떠올랐습니다. 한 조각은 9 cm³로, 두 조각을 붙이면 최대 부력이 전체 무게보다 커집니다.</p><button data-test="0">두 조각 붙여 보기 ↗</button></div>
 <div><b>02　위치 인식과 제어</b><h3>로봇은 어디로 움직일까?</h3><p>웹캠 영상을 가로로 3등분합니다. AI가 잠긴 모형의 몸통 위치를 찾으면 Python 서버와 확장 프로그램이 엔트리의 ‘익수자’ 변수에 구역 번호를 씁니다.</p><p>핑퐁이 노란색 신호를 보이면 SPIKE의 색 센서가 읽습니다. 모터가 해당 구역으로 장치를 옮기고 발사 레버를 돌립니다.</p><button data-test="1">3구역 투하 보기 ↗</button></div>
 <div><b>03　수평 발사</b><h3>수조 중앙까지 닿을까?</h3><p>수면 위 11 cm에서 빨간 스티로폼(2 g)을 발사했습니다. 영상 4회의 평균 이동 거리는 12.30 cm로 수조 중앙인 12.50 cm보다 2 mm 짧았습니다.</p><p>측정한 수평 평균 속력 0.623 m/s를 이상적인 수평 발사식에 넣으면 9.33 cm입니다. 차이를 설명하려면 발사 각도와 영상의 측정 기준을 확인해야 합니다.</p><button data-test="2">궤적 비교하기 ↗</button></div>
 </div>
@@ -79,7 +79,7 @@ aside{gap:12px;padding:18px}#note{min-height:3em}
 <button data-test="3">다른 구역에 떨어진 경우 시연 ↗</button></div></div><details><summary>탐구 기록과 계산 근거</summary>
 <p>골든타임 안에 익수자를 찾는 일을 AI가 어떻게 도울 수 있을까? 찰흙 모형으로 침수 상황을 만들고, 수면에 투하한 빨간 부력체가 모형과 같은 구역에 있는지 확인한다. 같은 구역에 도달했다는 사실만으로 모형이 떠오르거나 구조가 완료됐다고 판단할 수는 없다.</p>
 <table><tr><th>힘 센서 측정 조건</th><th>포스터 초안 측정값</th></tr><tr><td>공기 중 모형</td><td>0.27 N</td></tr><tr><td>물속 모형</td><td>0.10 N</td></tr><tr><td>물속 모형 + 스티로폼</td><td>약 0.02 N</td></tr></table>
-<p>공기 중과 물속에서 측정한 힘의 차이는 약 0.17 N이다. 포스터 초안의 모형 부피는 약 16 cm³다. 이 값으로는 두 조각을 붙여도 최대 부력이 무게보다 작다. 시연에서는 두 조각에서 떠오른 관찰 결과를 설명하기 위해 부피를 19 cm³로 가정했다. 실제 부피는 재측정이 필요하다.</p>
+<p>공기 중과 물속에서 측정한 힘의 차이는 약 0.17 N이다. 포스터 초안의 모형 부피는 약 16 cm³다. 모형 질량 27 g, 부피 16 cm³를 기준으로 한 조각의 순부력은 약 0.086 N이다. 모형에 필요한 약 0.108 N을 채우려면 두 조각이 필요하다.</p>
 <p>수평 발사 실험의 초안 기록은 Tracker 4회 평균 거리 12.3 cm, 수평 평균 속력 0.623 m/s이다. 측정 평균과 공기 저항을 무시한 계산값은 구분해 표시한다. 시연에서 핑퐁 신호 팔의 회전과 장치의 세부 구조, 모형 크기, 작동 시간은 설명을 위해 단순화했다.</p>
 <p>실물 연결 순서　웹캠 → OpenAI 이미지 분석 → Python 서버 → 크롬 확장 프로그램 → 엔트리 ‘익수자’ 변수 → 핑퐁 노란색 신호 → SPIKE 컬러 센서와 모터</p></details>
 <footer>과학 1팀 · 탐구 포스터 초안 기준　|　시연 중 카메라, 유료 API, 실제 로봇은 사용하지 않습니다.</footer></main>
@@ -115,7 +115,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],T=THREE,V=T.Vector3,view=$('#view')
-let mode=0,zone=3,under=true,miss=false,vol=4.5,h=11,v=.623,clock=-1,last=0,paused=false,angle=.39,tilt=.43,zoom=1
+let mode=0,zone=3,under=true,miss=false,vol=9,h=11,v=.623,clock=-1,last=0,paused=false,angle=.39,tilt=.43,zoom=1
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true}),scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,400)
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
 const el=renderer.domElement;view.prepend(el)
@@ -288,7 +288,7 @@ function signal(t){
 }
 function block(g){for(let s of [-1,1])box(g,0xeb1025,0,s*.515,0,3,.97,3);box(g,0xff9d97,0,0,0,3,.07,3)}
 block(foam);for(let i=0;i<2;i++){
- const piece=box(pad,white,0,.25+i*.5,0,3,.5,3)
+ const piece=box(pad,white,0,.5+i,0,3,1,3)
  piece.material.emissive.setHex(0x969696);piece.renderOrder=4;piece.material.transparent=true;piece.add(new T.LineSegments(new T.EdgesGeometry(piece.geometry),new T.LineBasicMaterial({color:0x206179,transparent:true})))
 }
 const collar=group()
@@ -387,7 +387,7 @@ let close=false;function pose(i){signalCue=false;follow=i===0&&!matchMedia("(pre
 all('[data-v]').forEach((b,i)=>b.onclick=()=>pose(i))
 const pages=[
 ['부력과 AI로 만드는 자동 투하 장치','AI가 잠긴 모형을 찾으면 로봇이 수조 가장자리를 따라 이동해 빨간 부력체를 보냅니다.','구조 조건',['AI 감지|수조를 가로로 3등분하고 모형의 몸통 위치를 읽습니다.','신호 전달|엔트리가 구역 번호를 받아 핑퐁의 노란색 신호로 전달합니다.','자동 투하|SPIKE 컬러 센서가 신호를 읽고 모터가 발사대를 옮깁니다.','결과 확인|5초 뒤 같은 구역에 부력체가 없으면 신호를 다시 보냅니다.']],
-['스티로폼 몇 조각이면 뜰까?','한 조각은 3 × 3 × 0.5 cm입니다. 27 g 모형을 띄울 수 있는 최소 조각 수를 찾아보세요.','부력 실험',['모형|질량 27 g, 부피 19 cm³인 찰흙 모형을 가정합니다.','아르키메데스 원리|부력은 밀어낸 물의 무게와 같습니다. F = ρgV','스티로폼|밀도를 0.02 g/cm³로 가정하면 4.5 cm³ 한 조각은 0.09 g입니다.','판정 기준|최대 부력이 전체 무게보다 크면 떠오른 뒤 평형을 이룹니다.']],
+['스티로폼 몇 조각이면 뜰까?','한 조각은 3 × 3 × 1 cm입니다. 27 g 모형을 띄울 수 있는 최소 조각 수를 찾아보세요.','부력 실험',['모형|질량 27 g, 부피 16 cm³인 찰흙 모형을 가정합니다.','아르키메데스 원리|부력은 밀어낸 물의 무게와 같습니다. F = ρgV','스티로폼|밀도를 0.02 g/cm³로 가정하면 9 cm³ 한 조각은 0.18 g입니다.','판정 기준|최대 부력이 전체 무게보다 크면 떠오른 뒤 평형을 이룹니다.']],
 ['수면의 어디에 떨어질까?','발사 높이와 수평 속력을 바꿔 수조 중앙인 12.5 cm 지점을 겨냥합니다.','수평 발사',['낙하 시간|수직 초기 속력이 0이면 t = √(2h/g)입니다.','수평 거리|수평 속력이 일정할 때 이동 거리는 x = vt입니다.','실험 기록|2 g 조각(3×3×2 cm)의 평균 거리는 12.3 cm, 수평 평균 속력은 0.623 m/s입니다.','차이의 원인|발사 각도, 기준점, 공기 저항, 영상 측정 오차를 점검합니다.']]]
 const picks=(id,title,items,k)=>'<div><label>'+title+'</label><div class="buttons">'+items.map((s,i)=>'<button data-key="'+id+'" data-i="'+i+'" class="'+(i===k?'on':'')+'">'+s+'</button>').join('')+'</div></div>'
 const slider=(id,text,min,max,step,num)=>'<div><label>'+text+'<output id="'+id+'Out"></output></label><input aria-label="'+text+'" type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+num+'"></div>'
@@ -400,12 +400,12 @@ function panel(){
  $('section').innerHTML=list.map((s,i)=>'<div><b>0'+(i+1)+'　'+s.split('|')[0]+'</b><p>'+s.split('|')[1]+'</p></div>').join('')
  $('aside').innerHTML='<div class="line"><h2>'+name+'</h2><button id="reset">↺ 초기화</button></div>'+
  [picks('zone','모형 위치',['1구역','2구역','3구역'],zone-1)+picks('state','모형 상태',['수면에 뜸','바닥에 잠김'],+under)+picks('miss','첫 투하 상황',['목표 구역','다른 구역'],+miss),
- picks('vol','스티로폼 부착량',['0조각','1조각','2조각'],vol/4.5)+'<div>한 조각 3 × 3 × 0.5 cm<output id="amountOut"></output></div>'+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
+ picks('vol','스티로폼 부착량',['0조각','1조각','2조각'],vol/9)+'<div>한 조각 3 × 3 × 1 cm<output id="amountOut"></output></div>'+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
  slider('high','수면 위 높이',10,14,.5,h)+slider('speed','수평 속력',.2,1.68,.001,v)][mode]+
  '<div class="read"></div><p id="note"></p><div><button id="run"></button></div>'
  all('[data-guess]').forEach((b,i)=>b.onclick=()=>{restart();guess=!!i;b.classList.add('on');$('#run').click()})
- $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=4.5;h=11;v=.623;switchMode(mode)}
- all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'vol':vol=i*4.5}restart();panel()})
+ $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=9;h=11;v=.623;switchMode(mode)}
+ all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'vol':vol=i*9}restart();panel()})
  all('aside input').forEach(a=>a.oninput=()=>{{h=+$('#high').value;v=+$('#speed').value}restart()})
  $('#run').onclick=()=>{if(clock<0||clock>=end()){clock=0;paused=false;last=performance.now()}else {paused=!paused;last=performance.now()}}
 }
@@ -476,19 +476,19 @@ function frame(ms){
  if(under&&((t>=1&&t<2.5)||(retry&&t<7.5)))msg=(retry?'재전송 · ':'')+zone+'번 핑퐁의 노란 팔이 돌아가면 SPIKE의 '+['B','D','F'][zone-1]+' 센서가 읽습니다.'
  display([['엔트리 신호',under&&t>=1?zone+'번 · '+(retry?'재전송':'전송'):'대기'],['부력체 위치',retry?(hit?wrong+' · '+zone+'구역':wrong+'구역'):hit?(miss?wrong:zone)+'구역':'미투하'],['상태',clock<0?'준비':!under?'관찰 중':good?'구역 일치':hit?'재확인 '+Math.ceil(6-t)+'초':t<1?'분석 중':'작동 중']],msg,clock<0?-1:!under||t<1?0:hit?3:launch< -2.5?1:2)
  }else if(mode===1){
- const mass=27+.02*vol,total=19+vol,up=total>mass
+ const mass=27+.02*vol,total=16+vol,up=total>mass
  const surface=14-1.05-vol/9
  const final=up?surface+(total-mass)/9:1.45
  const pos=up?7+(surface-7)*ease(t/1.85)+(final-surface)*ease((t-1.85)/.95):7+(final-7)*ease(t/2)
  const load=total-9*Math.max(0,pos-surface)
  forces.visible=true
- single.visible=vol===4.5;sheets.visible=vol===9
+ single.visible=vol===9;sheets.visible=vol===18
  single.position.set(4.7,pos+2.75,0);sheets.position.copy(single.position)
  const result=up?'떠오름':'가라앉음'
  const done=t>=3
  const feedback=guess===null?'':guess===up?'예상과 일치해요. ':'예상과 달라요. '
  ;[load,mass].forEach((f,i)=>{
- all('#meter i')[i].style.width=(100*f/30)+'%'
+ all('#meter i')[i].style.width=(100*f/35)+'%'
  all('#meter b')[i].textContent=(f*.0098).toFixed(3)+' N'
  })
  put('#meter small','F = ρgV　·　물에 잠긴 부피 '+load.toFixed(2)+' cm³')
@@ -497,9 +497,9 @@ function frame(ms){
  upArrow.setLength(load*.21,1.2,1);downArrow.setLength(mass*.21,1.2,1)
  buoy.position.y=pos+load*.15;weight.position.y=pos-mass*.15
  human.position.set(0,pos,0);human.rotation.y=-1.57
- pad.visible=vol>0;pad.children.forEach((piece,i)=>piece.visible=i<vol/4.5);pad.position.set(0,pos+1.05,0)
+ pad.visible=vol>0;pad.children.forEach((piece,i)=>piece.visible=i<vol/9);pad.position.set(0,pos+1.05,0)
  put('#amountOut','총 '+vol+' cm³')
- display([['모형 가정','27 g · 19 cm³'],['완전 침수 시 부력',(total*.0098).toFixed(3)+' N'],['무게',(mass*.0098).toFixed(3)+' N'],['시뮬레이션',done?result:clock<0?'예상 선택':'관찰 중']],done?feedback+(up?'떠오르면서 잠긴 부피가 줄어 부력과 무게가 같아졌어요.':'완전히 잠겨도 부력이 무게보다 작아요. 한 조각을 더 붙여 보세요.'):clock<0?'두 조각에서 뜬 관찰을 설명하기 위해 모형 부피를 19 cm³로 가정했어요.':up?(t<1.85?'부력이 무게보다 커서 위로 움직여요.':'스티로폼 일부가 수면 위로 나와 부력이 줄어들어요.'):'무게가 부력보다 커서 아래로 움직여요.',done?3:1)
+ display([['모형 가정','27 g · 16 cm³'],['완전 침수 시 부력',(total*.0098).toFixed(3)+' N'],['무게',(mass*.0098).toFixed(3)+' N'],['시뮬레이션',done?result:clock<0?'예상 선택':'관찰 중']],done?feedback+(up?'떠오르면서 잠긴 부피가 줄어 부력과 무게가 같아졌어요.':'완전히 잠겨도 부력이 무게보다 작아요. 한 조각을 더 붙여 보세요.'):clock<0?'모형과 부력재가 완전히 잠겼을 때의 두 힘을 비교해 보세요.':up?(t<1.85?'부력이 무게보다 커서 위로 움직여요.':'스티로폼 일부가 수면 위로 나와 부력이 줄어들어요.'):'무게가 부력보다 커서 아래로 움직여요.',done?3:1)
  }else{
  put('#highOut',h.toFixed(1)+' cm');put('#speedOut',v.toFixed(3)+' m/s')
  launch=clock<0?-1:t*.78/1.7;y=h+14;d=range;from=-12.5
@@ -516,15 +516,15 @@ function frame(ms){
  renderer.render(scene,camera)
 }
 all('[data-test]').forEach((b,i)=>b.onclick=()=>{
- zone=3;miss=i===3;under=true;vol=9;h=11;v=.623
+ zone=3;miss=i===3;under=true;vol=18;h=11;v=.623
  switchMode([1,0,2,0][i]);$('#run').click();$('main').scrollIntoView()
 })
 $('#seek').oninput=e=>{clock=end()*e.target.value/1000;paused=true}
 const topics=[
  [0,'잠긴 모형을 어떻게 찾을까?','수조를 세 구역으로 나눕니다. 모형의 몸통을 기준으로 어느 구역에 신호를 보내야 할지 찾아보세요.','구조',3],
  [1,'물속에서 힘 센서 값은 왜 줄어들까?','실측값은 공기 중 0.27 N, 물속 0.10 N입니다. 중력은 그대로이고 물이 약 0.17 N만큼 밀어 올립니다.','부력',0],
- [1,'한 조각이면 충분할까?','한 조각의 부피는 4.5 cm³입니다. 완전히 잠겼을 때의 부력과 무게를 비교하고 결과를 예상해 보세요.','한 조각',4.5],
- [1,'두 조각을 붙이면 어떻게 될까?','실험에서는 두 조각에서 떠올랐습니다. 부피를 19 cm³로 가정한 모형이 떠오르면 물에 잠긴 부피가 줄어듭니다. 두 힘이 같아지는 순간을 확인해 보세요.','두 조각',9],
+ [1,'한 조각이면 충분할까?','한 조각의 부피는 9 cm³입니다. 완전히 잠겼을 때의 부력과 무게를 비교하고 결과를 예상해 보세요.','한 조각',9],
+ [1,'두 조각을 붙이면 어떻게 될까?','실험에서는 두 조각에서 떠올랐습니다. 부피를 16 cm³로 가정한 모형이 떠오르면 물에 잠긴 부피가 줄어듭니다. 두 힘이 같아지는 순간을 확인해 보세요.','두 조각',18],
  [0,'AI의 판단이 어떻게 모터까지 갈까?','웹캠 → AI → 엔트리 ‘익수자’ 변수 → 핑퐁의 노란 신호 → SPIKE 색 센서. 모터가 신호를 받은 구역으로 이동합니다.','신호 전달',3],
  [2,'수조 중앙까지 닿을까?','11 cm 아래 수면까지 약 0.15초가 걸립니다. 실측 평균 거리 12.30 cm와 이론 거리를 비교한 뒤 속력을 바꿔 12.50 cm에 맞춰 보세요.','수평 발사',0],
  [0,'옆 구역에 떨어지면 어떻게 할까?','첫 신호를 보낸 뒤 5초가 지나도 목표 구역에 빨간 조각이 없으면 다시 신호를 보냅니다. 두 조각의 위치를 비교해 보세요.','재투하',3],
@@ -538,7 +538,7 @@ function navigate(i){
  $('#tour').textContent=guided?'자유 체험':'발표 시작  →'
  if(guided){
  const [m,title,sub,name,value]=topics[i]
- zone=m===0?value:3;under=i!==7;miss=i===6;vol=m===1?value:4.5;v=.623;h=11
+ zone=m===0?value:3;under=i!==7;miss=i===6;vol=m===1?value:9;v=.623;h=11
  switchMode(m)
  $('#topic').textContent=title;$('#explain').textContent=sub
  $('#prev').disabled=i===0
@@ -546,7 +546,7 @@ function navigate(i){
  $('#chapters').innerHTML=topics.map((a,j)=>'<button class="'+(i===j?'on':'')+'">'+a[3]+'</button>').join('')
  all('#chapters button').forEach((b,j)=>b.onclick=()=>navigate(j))
  
- }else{zone=3;under=true;miss=false;vol=4.5;switchMode(0)}
+ }else{zone=3;under=true;miss=false;vol=9;switchMode(0)}
  window.scrollTo(0,0)
 }
 $('#full').hidden=!document.fullscreenEnabled
