@@ -3,10 +3,29 @@
 *{box-sizing:border-box}body{margin:0;color:#132e2b;background:#f5f8f6;font:15px/1.6 Arial,"Malgun Gothic",sans-serif;letter-spacing:-.03em;word-break:keep-all}header{background:white;border-bottom:1px solid #dbe5df}nav,main{width:min(1460px,94%);margin:auto}nav,.line,.buttons,section{display:flex;align-items:center;gap:10px}nav{height:74px;gap:18px}strong{font:800 24px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:10px}strong svg{width:36px}small,footer{font-size:13px;color:#546c67}nav small{margin-right:auto}button,select,a{color:inherit;font:inherit;cursor:pointer;border:1px solid #d4e1dc;background:white;border-radius:10px;padding:9px 14px;text-decoration:none;font-weight:600}button:hover,a:hover{background:#ebf7f1}button:disabled{opacity:.4;cursor:default}nav button{border:none;color:#617371;padding:9px}nav .on,.on{background:#def3e7;color:#086941}a{font-size:13px}.line{justify-content:space-between;margin:24px 0 18px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.35vw,38px);letter-spacing:-.065em}h2{font-size:21px}p{color:#526c67}article{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px}aside,#view,section,details{border-radius:20px;border:1px solid #dae5df;background:white}#view{position:relative;overflow:hidden;min-height:clamp(485px,59vh,740px);background:radial-gradient(ellipse at 50% 38%,#fcffff,#e6f1ef 90%)}canvas{position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#top,#bottom{position:absolute;display:flex;align-items:center;gap:6px;left:18px;right:18px;pointer-events:none}#top{top:16px}#bottom{bottom:16px;justify-content:center}#top b{color:#146345;margin-right:auto;font-size:13px;letter-spacing:.06em}#view button{pointer-events:auto;font-size:13px;padding:6px 12px}#bottom span{background:#143733de;color:white;border-radius:24px;padding:7px 18px;font-size:13px}aside{padding:24px;display:flex;flex-direction:column;gap:17px}label{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}.buttons>*{flex:1;padding:9px 4px;font-size:14px}.buttons .on{border-color:#15965d}#run{background:#087851;color:white;width:100%;border:none;padding:14px;font-size:16px}#run:hover{background:#075f42}.read{background:#f1f6f4;border-radius:12px;padding:14px 16px;font-size:14px}.read div{display:flex;justify-content:space-between;padding:3px 0}.read b,output{color:#06714a}aside .line{margin:0}aside .line button{font-size:13px;padding:5px 10px}aside p{font-size:14px}aside>div:last-child{margin-top:auto}section{margin-top:18px;padding:20px;gap:15px;align-items:stretch}section div{flex:1;border-left:2px solid #d6e5de;padding:0 12px}section b{font-size:16px}section p{font-size:14px;margin-top:6px}section .lit{border-color:#0a9765;color:#087851}details{margin:16px 0;padding:18px 24px}summary{cursor:pointer;font-weight:bold}details p{margin:12px 0}footer{padding-bottom:20px}input{width:100%;accent-color:#05845c}output{float:right}#flag{background:#e1eee8;color:#26634e;font-size:13px;font-weight:bold;padding:6px 12px;border-radius:30px}table{border-collapse:collapse;width:100%;text-align:center;font-size:14px}th,td{padding:8px;border-bottom:1px solid #e1e9e4}th{background:#eef5f1}
 @media(max-width:940px){article{grid-template-columns:1fr}#view{min-height:55vw}nav{flex-wrap:wrap;height:auto;padding:12px 0;gap:6px}nav strong{margin-right:auto}nav small{display:none}section{display:grid;grid-template-columns:1fr 1fr}#flag{display:none}}@media(max-width:620px){nav strong{width:100%}nav button,nav a{font-size:12px;padding:6px}#view{min-height:340px}#top{left:10px;right:10px}#top b{font-size:11px}#bottom span{font-size:11px}section{grid-template-columns:1fr}aside{gap:12px}#sub{font-size:13px}}
 #story{margin:48px 0 22px;scroll-margin:20px}#story h2{font-size:clamp(23px,3vw,34px);margin:8px 0}#story p{line-height:1.85;max-width:900px;color:#405c55;margin:10px 0 18px}.study{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 16px}.study>div,.conclusion{border:1px solid #dbe5df;border-radius:18px;background:white;padding:clamp(16px,2vw,32px);display:flex;flex-direction:column;align-items:start}.study b,#story small,.jump{color:#087851;font-weight:700}.jump{white-space:nowrap;margin-left:auto;text-decoration:none}.study button{margin-top:auto}#story h3{font-size:21px;margin:8px 0}.conclusion{background:#e0f1e9}.conclusion p{max-width:1100px}#seek{position:absolute;bottom:0;left:0;margin:0;width:100%;height:10px;cursor:pointer}#bottom span{text-align:center}@media(max-width:900px){.study{grid-template-columns:1fr}.jump{font-size:12px}h1{font-size:23px}}
+#tour,#next{background:#103f38;color:white;padding:9px 16px;border-radius:10px}
+#guide,.guided main>.line,.guided section,.guided #story,.guided details,.guided footer,.guided nav [data-m],.guided #save{display:none}
+.guided #guide{display:block;padding:16px 0}.guided #tour{margin-left:auto}
+#chapters{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+#chapters button{font-size:14px;padding:6px 12px;border:none}
+#chapters .on{background:#087851;color:white}
+#controls{float:right;display:flex;gap:8px;margin:8px 0 10px 20px}
+#topic{font-size:clamp(22px,2vw,34px);line-height:1.35}
+#explain{font-size:clamp(16px,1.25vw,22px);color:#274940;margin-top:6px}
+.guided #view{min-height:clamp(395px,calc(100vh - 265px),820px)}
+.guided nav{height:58px}.guided aside{gap:8px;padding:14px}.guided aside .buttons button{padding:6px 2px}
+#meter{position:absolute;top:62px;left:50%;transform:translateX(-50%);width:min(92%,430px);background:#ffffffed;border:1px solid #d5e7e3;border-radius:14px;padding:10px 16px;pointer-events:none;font-size:14px;font-weight:bold;font-variant-numeric:tabular-nums}
+#meter div{display:grid;grid-template-columns:48px 1fr 68px;align-items:center;gap:8px}
+#meter i{display:block;height:10px;border-radius:6px;background:currentColor}
+#meter div:first-child{color:#087851}#meter div+div{color:#b23d23}#meter b{text-align:right}
+#meter small{display:block;text-align:center;font-size:12px}
+aside{gap:12px;padding:18px}#note{min-height:3em}
+@media(max-width:940px){.guided nav{height:auto}.guided #view{min-height:400px}#controls{float:none;margin:0 0 10px;justify-content:space-between}#chapters{display:none}#meter{top:50px;padding:5px 12px}#view button{padding:6px 8px}#tour{margin-left:auto}nav strong{width:auto}nav{justify-content:center}#save{order:6}}
+@media(max-width:620px){nav strong{order:-2}#tour{order:-1}#save{font-size:11px;padding:5px}nav:after{content:"";width:100%;order:-1}#top b{display:none}#top{justify-content:center}#view{min-height:390px}.guided nav:after{display:none}}
 </style>
-<header><nav><strong><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#087851" rx="12"/><path d="M7 17q6-6 13 0t13 0M7 25q6-6 13 0t13 0" fill="none" stroke="white" stroke-width="3"/></svg>Aqua Lab</strong><small>과학 1팀　/　부력과 AI</small><button class="on" data-m="0">AI 구조 시연</button><button data-m="1">부력 실험</button><button data-m="2">수평 발사</button><a href="./index.html" download="Aqua-Lab.html" id="save">↓ 오프라인 저장</a></nav></header>
-<main><div class="line"><div><h1></h1><p id="sub"></p></div><a class="jump" href="#story">탐구 과정 보기 ↓</a></div>
-<article><div id="view"><div id="top"><b>3D 수조</b><button data-v="0" class="on">입체</button><button data-v="1">정면</button><button data-v="2">측면</button><button data-v="3">위</button><button data-v="4">장치 확대</button></div><input id="seek" aria-label="시연 시간" type="range" min="0" max="1000" value="0"><div id="bottom"><span>드래그로 회전　·　휠로 확대</span></div></div><aside></aside></article>
+<header><nav><strong><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#087851" rx="12"/><path d="M7 17q6-6 13 0t13 0M7 25q6-6 13 0t13 0" fill="none" stroke="white" stroke-width="3"/></svg>Aqua Lab</strong><small>과학 1팀　/　부력과 AI</small><button class="on" data-m="0">AI 구조 시연</button><button data-m="1">부력 실험</button><button data-m="2">수평 발사</button><a href="./index.html" download="Aqua-Lab.html" id="save">↓ 오프라인 저장</a><button id="tour">발표 시작  →</button></nav></header>
+<main><div id="guide"><div id="chapters"></div><div id="controls"><button id="prev">← 이전</button><button id="next"></button></div><h2 id="topic"></h2><p id="explain"></p></div><div class="line"><div><h1></h1><p id="sub"></p></div><a class="jump" href="#story">탐구 과정 보기 ↓</a></div>
+<article><div id="view"><div id="top"><b>3D 수조</b><button data-v="0" class="on">입체</button><button data-v="1">정면</button><button data-v="2">측면</button><button data-v="3">위</button><button data-v="4">장치 확대</button></div><div id="meter" hidden><div>↑ 부력<span><i></i></span><b></b></div><div>↓ 무게<span><i></i></span><b></b></div><small></small></div><input id="seek" aria-label="시연 시간" type="range" min="0" max="1000" value="0"><div id="bottom"><span>드래그로 회전　·　휠로 확대</span></div></div><aside></aside></article>
 <section></section>
 <div id="story">
 <small>과학 1팀　 /　 탐구 과정</small>
@@ -213,7 +232,7 @@ let close=false;function pose(i){close=i===4;angle=[-.34,0,-1.57,0,-.56][i];tilt
 all('[data-v]').forEach((b,i)=>b.onclick=()=>pose(i))
 const pages=[
 ['부력과 AI로 만드는 자동 투하 장치','AI가 잠긴 모형을 찾으면 로봇이 수조 가장자리를 따라 이동해 빨간 부력체를 보냅니다.','구조 조건',['AI 감지|수조를 가로로 3등분하고 모형의 몸통 위치를 읽습니다.','신호 전달|엔트리가 구역 번호를 받아 핑퐁의 노란색 신호로 전달합니다.','자동 투하|SPIKE 컬러 센서가 신호를 읽고 모터가 발사대를 옮깁니다.','결과 확인|5초 뒤 같은 구역에 부력체가 없으면 신호를 다시 보냅니다.']],
-['얼마나 큰 부력체가 필요할까?','스티로폼을 모형에 붙이고 전체 부피가 달라질 때의 변화를 비교합니다.','부력 실험',['모형|질량 27 g, 부피 약 16 cm³인 찰흙 모형을 가정합니다.','아르키메데스 원리|부력은 밀어낸 물의 무게와 같습니다. F = ρgV','스티로폼|3 × 3 × 1 cm 한 조각의 질량은 약 0.18 g입니다.','판정 기준|최대 부력이 전체 무게보다 크면 떠오른 뒤 평형을 이룹니다.']],
+['얼마나 큰 부력체가 필요할까?','27 g 모형을 띄울 수 있는 가장 작은 부피를 찾아보세요. 0.5 cm³씩 조절하고 결과를 예상하면 실험이 시작됩니다.','부력 실험',['모형|질량 27 g, 부피 약 16 cm³인 찰흙 모형을 가정합니다.','아르키메데스 원리|부력은 밀어낸 물의 무게와 같습니다. F = ρgV','스티로폼|3 × 3 × 1 cm 한 조각의 질량은 약 0.18 g입니다.','판정 기준|최대 부력이 전체 무게보다 크면 떠오른 뒤 평형을 이룹니다.']],
 ['수면의 어디에 떨어질까?','발사 높이와 수평 속력을 바꿔 수조 중앙인 12.5 cm 지점을 겨냥합니다.','수평 발사',['낙하 시간|수직 초기 속력이 0이면 t = √(2h/g)입니다.','수평 거리|수평 속력이 일정할 때 이동 거리는 x = vt입니다.','실험 기록|2 g 조각(3×3×2 cm)의 평균 거리는 12.3 cm, 수평 평균 속력은 0.623 m/s입니다.','차이의 원인|발사 각도, 기준점, 공기 저항, 영상 측정 오차를 점검합니다.']]]
 const picks=(id,title,items,k)=>'<div><label>'+title+'</label><div class="buttons">'+items.map((s,i)=>'<button data-key="'+id+'" data-i="'+i+'" class="'+(i===k?'on':'')+'">'+s+'</button>').join('')+'</div></div>'
 const slider=(id,text,min,max,step,num)=>'<div><label>'+text+'<output id="'+id+'Out"></output></label><input aria-label="'+text+'" type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+num+'"></div>'
@@ -222,16 +241,17 @@ function panel(){
  $('section').innerHTML=list.map((s,i)=>'<div><b>0'+(i+1)+'　'+s.split('|')[0]+'</b><p>'+s.split('|')[1]+'</p></div>').join('')
  $('aside').innerHTML='<div class="line"><h2>'+name+'</h2><button id="reset">↺ 초기화</button></div>'+
  [picks('zone','모형 위치',['1구역','2구역','3구역'],zone-1)+picks('state','모형 상태',['수면에 뜸','바닥에 잠김'],+under)+picks('miss','첫 투하 상황',['목표 구역','다른 구역'],+miss),
- picks('vol','스티로폼 부착량',['없음','1조각','2조각'],[0,9,18].indexOf(vol))+slider('amount','스티로폼 부피',0,25,.5,vol),
+ picks('vol','스티로폼 부착량',['없음','1조각','2조각'],[0,9,18].indexOf(vol))+slider('amount','스티로폼 부피',0,25,.5,vol)+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
  slider('high','수면 위 높이',10,14,.5,h)+slider('speed','수평 속력',.2,1.68,.001,v)][mode]+
  '<div class="read"></div><p id="note"></p><div><button id="run"></button></div>'
- $('[id=reset]').onclick=()=>{zone=3;miss=false;under=true;vol=9;h=11;v=.623;switchMode(mode)}
+ all('[data-guess]').forEach((b,i)=>b.onclick=()=>{restart();guess=!!i;b.classList.add('on');$('#run').click()})
+ $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=9;h=11;v=.623;switchMode(mode)}
  all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'vol':vol=i*9}restart();panel()})
  all('aside input').forEach(a=>a.oninput=()=>{if(mode===1){vol=+a.value;all('[data-key]').forEach((b,i)=>b.classList.toggle('on',vol===9*i))}else{h=+$('#high').value;v=+$('#speed').value}restart()})
  $('#run').onclick=()=>{if(clock<0||clock>=end()){clock=0;paused=false;last=performance.now()}else {paused=!paused;last=performance.now()}}
 }
 function end(){return mode===0?(under?(miss?10:6.5):2):mode===1?3:2.5}
-function restart(){clock=-1;paused=false}
+function restart(){clock=-1;paused=false;guess=null;all('[data-guess]').forEach(b=>b.classList.remove('on'))}
 function switchMode(i){mode=i;restart();panel();$('[data-v="4"]').hidden=i===1;pose([0,1,2][i]);all('[data-m]').forEach((b,j)=>b.classList.toggle('on',i===j))}
 all('[data-m]').forEach((b,i)=>b.onclick=()=>switchMode(i))
 function put(s,x){if($(s).textContent!==x)$(s).textContent=x}
@@ -239,7 +259,7 @@ function display(rows,note,idx){
  const html=rows.map(([label,val])=>'<div>'+label+'<b>'+val+'</b></div>').join('')
  const read=$('.read');if(read.dataset.val!==html){read.innerHTML=html;read.dataset.val=html}
  put('#note',note);all('section div').forEach((d,i)=>d.classList.toggle('lit',idx===i))
- put('#run',clock<0?['▶　데모 시작','▶　물속에서 놓기','▶　수평 발사'][mode]:clock>=end()?'↻　다시 시연':paused?'▶　계속하기':'Ⅱ　일시 정지')
+ put('#run',clock<0?['▶　데모 시작','▶　예상 없이 놓기','▶　수평 발사'][mode]:clock>=end()?'↻　다시 시연':paused?'▶　계속하기':'Ⅱ　일시 정지')
 }
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x))
 const other=group();block(other)
@@ -265,7 +285,7 @@ function frame(ms){
  if(!paused&&clock>=0)clock=Math.min(end(),clock+Math.max(0,ms-last)/1000)
  last=ms
  let t=Math.max(clock,0),x=14*(zone-2),time=Math.sqrt(2*h/980),range=100*v*time
- camera.position.set(100*Math.cos(tilt)*Math.sin(angle),13+100*Math.sin(tilt),100*Math.cos(tilt)*Math.cos(angle));let focus=close?new V(rail.position.x-2,21,-15):new V(0,mode===1?10:mode===2?14:17.4,mode===2?-4:0);camera.position.add(focus).sub(new V(0,13,0));camera.lookAt(focus)
+ camera.position.set(100*Math.cos(tilt)*Math.sin(angle),13+100*Math.sin(tilt),100*Math.cos(tilt)*Math.cos(angle));let focus=close?new V(rail.position.x-2,21,-15):new V(0,mode===1?11:mode===2?14:17.4,mode===2?-4:0);camera.position.add(focus).sub(new V(0,13,0));camera.lookAt(focus)
  const waves=water.geometry.attributes.position
  for(let i=0;i<waves.count;i++)waves.setZ(i,.055*Math.sin(waves.getX(i)*1.5+ms*.002)*Math.cos(waves.getY(i)*1.2+ms*.001))
  waves.needsUpdate=true
@@ -275,7 +295,8 @@ function frame(ms){
  scan.position.x=-21+42*t
  trace.visible=false
  $('#seek').value=Math.max(0,clock)*1000/end()
- put('#bottom span',clock<0?'드래그로 회전　·　휠로 확대':mode===1?(vol>11.2245?'부력이 무게를 이겨 모형이 떠오릅니다':'모형이 바닥으로 가라앉습니다'):mode===2?'수평 발사　·　느린 재생':'수조 스캔 중')
+ put('#bottom span',clock<0?'드래그로 회전　·　휠로 확대':mode===2?'수평 발사　·　느린 재생':'수조 스캔 중')
+ $('#meter').hidden=mode!==1
  let launch=-1,y=25,d=12.3,from=-12.5
  human.rotation.set(0,-.82,0);collar.visible=mode===0&&!under;ring.visible=mode===0&&under;if(collar.visible){human.rotation.set(-1.57,0,.2);collar.position.set(x,14.2,1)};human.position.set(x,under?1.55:13.8,1);ring.position.x=x
  if(mode===0){
@@ -293,15 +314,24 @@ function frame(ms){
  }else if(mode===1){
  const mass=27+.02*vol,total=16+vol,up=total>mass
  const final=up?14+3*(.5-mass/total):total===mass?7:1.6
- let pos=7+(final-7)*ease(t/2)+((up&&t>2)?.24*Math.sin((t-2)*6)*(3-t):0)
- const load=up?total-(total-mass)*ease(t/2):total
+ let pos=7+(final-7)*ease(t/2)
+ const load=up?Math.min(total,Math.max(0,total*((14-pos)/3+.5))):total
+ const result=up?'떠오름':'가라앉음'
+ const done=t>=3
+ const feedback=guess===null?'':guess===up?'예상과 일치해요. ':'예상과 달라요. '
+ ;[load,mass].forEach((f,i)=>{
+ all('#meter i')[i].style.width=(100*f/41)+'%'
+ all('#meter b')[i].textContent=(f*.0098).toFixed(3)+' N'
+ })
+ put('#meter small','밀어낸 물 '+load.toFixed(2)+' cm³　·　F = ρgV')
+ put('#bottom span',clock<0?'물속에 완전히 잠긴 상태':done?(up?'수면에서 평형　·　부력 = 무게':'바닥에서 정지　·　부력 + 받침힘 = 무게'):up?'수면으로 이동':'바닥으로 이동')
  upArrow.position.y=downArrow.position.y=pos
  upArrow.setLength(load*.21,1.2,1);downArrow.setLength(mass*.21,1.2,1)
  buoy.position.y=pos+load*.15;weight.position.y=pos-mass*.15
  human.position.set(0,pos,0);human.rotation.y=-1.57
  pad.visible=vol>0;pad.scale.set(1,Math.max(.1,vol/12),1);pad.position.set(0,pos+.8,0)
  put('#amountOut',vol+' cm³')
- display([['전체 질량',mass.toFixed(2)+' g'],['무게',(mass*.0098).toFixed(3)+' N'],['최대 부력',(total*.0098).toFixed(3)+' N'],['예상 결과',up?'떠오름':'가라앉음']],up?'떠오르며 물에 잠긴 부피가 줄고, 부력과 무게가 같아지면 수면에서 평형을 이룹니다.':'모두 잠겨도 부력이 무게보다 작습니다. 이 조건에서 약 11.23 cm³ 이상이 필요합니다.',3)
+ display([['전체 질량',mass.toFixed(2)+' g'],['전체 부피',total+' cm³'],['평균 밀도',(mass/total).toFixed(3)+' g/cm³'],['실험 결과',done?result:clock<0?'예상 선택':'관찰 중']],done?feedback+(up?(vol===11.5?'0.5 cm³ 간격에서 가장 작은 성공값이에요. ':'')+'수면 위로 일부가 나와 부력과 무게가 같아졌어요.':'물보다 평균 밀도가 높아요. 스티로폼을 더 붙여 보세요.'):clock<0?'물의 밀도는 1 g/cm³입니다. 두 힘의 크기를 비교하고 결과를 선택하세요.':'물에 잠긴 부피와 위쪽 힘의 변화를 관찰하세요.',done?3:1)
  }else{
  put('#highOut',h.toFixed(1)+' cm');put('#speedOut',v.toFixed(3)+' m/s')
  launch=clock<0?-1:t*.78/1.7;y=h+14;d=range;from=-12.5
@@ -321,6 +351,45 @@ all('[data-test]').forEach((b,i)=>b.onclick=()=>{
  switchMode([1,0,2,0][i]);$('#run').click();$('main').scrollIntoView()
 })
 $('#seek').oninput=e=>{clock=end()*e.target.value/1000;paused=true}
+const topics=[
+ [0,'잠긴 모형을 어떻게 찾을까?','수조를 세 구역으로 나눕니다. 모형의 몸통을 기준으로 어느 구역에 신호를 보내야 할지 찾아보세요.','구조',3],
+ [1,'물속에서 무게가 줄었을까?','힘 센서가 공기 중 0.27 N, 물속 0.10 N을 가리켰습니다. 중력은 그대로이고 물이 약 0.17 N만큼 밀어 올립니다.','부력',0],
+ [1,'한 조각이면 충분할까?','모형과 스티로폼이 완전히 잠기면 물 25 cm³를 밀어냅니다. 전체 질량은 27.18 g입니다. 어느 힘이 더 클까요?','한 조각',9],
+ [1,'두 조각을 붙이면 왜 떠오를까?','부력 F = ρgV에서 V는 물에 잠긴 부피입니다. 수면 위로 일부가 나오면 부력이 줄어듭니다. 두 막대가 같아지는 순간을 보세요.','두 조각',18],
+ [0,'AI의 판단이 어떻게 모터까지 갈까?','웹캠 → AI → 엔트리 ‘익수자’ 변수 → 핑퐁의 노란 신호 → SPIKE 색 센서. 모터가 신호를 받은 구역으로 이동합니다.','신호 전달',3],
+ [2,'수조 중앙까지 닿을까?','11 cm 아래 수면까지 약 0.15초가 걸립니다. 실측 평균 거리 12.30 cm와 이론 거리를 비교한 뒤 속력을 바꿔 12.50 cm에 맞춰 보세요.','수평 발사',0],
+ [0,'옆 구역에 떨어지면 어떻게 할까?','첫 신호를 보낸 뒤 5초가 지나도 목표 구역에 빨간 조각이 없으면 다시 신호를 보냅니다. 두 조각의 위치를 비교해 보세요.','재투하',3],
+ [0,'부력체 도착과 구조 성공은 어떻게 다를까?','빨간 조각을 전달해도 모형에 저절로 붙지 않습니다. 흰 부력재를 착용한 모형과 비교하고, 다음 실험에서 구역별 도달률과 오인식을 어떻게 측정할지 생각해 보세요.','결론',1]
+]
+let page=-1,guess=null
+function navigate(i){
+ page=i
+ const guided=i>=0
+ document.body.classList.toggle('guided',guided)
+ $('#tour').textContent=guided?'자유 체험':'발표 시작  →'
+ if(guided){
+ const [m,title,sub,name,value]=topics[i]
+ zone=m===0?value:3;under=i!==7;miss=i===6;vol=m===1?value:9;v=.623;h=11
+ switchMode(m)
+ $('#topic').textContent=title;$('#explain').textContent=sub
+ $('#prev').disabled=i===0
+ $('#next').textContent=i===topics.length-1?'자유 체험으로':'다음  →'
+ $('#chapters').innerHTML=topics.map((a,j)=>'<button class="'+(i===j?'on':'')+'">'+a[3]+'</button>').join('')
+ all('#chapters button').forEach((b,j)=>b.onclick=()=>navigate(j))
+ if(i===0)pose(0)
+ }else{zone=3;under=true;miss=false;vol=9;switchMode(0)}
+ window.scrollTo(0,0)
+}
+$('#tour').onclick=()=>navigate(page<0?0:-1)
+$('#prev').onclick=()=>navigate(page-1)
+$('#next').onclick=()=>navigate(page===topics.length-1?-1:page+1)
+document.addEventListener('keydown',e=>{
+ if(page<0||e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.key==='ArrowRight')$('#next').click()
+ if(e.key==='ArrowLeft')$('#prev').click()
+ if(e.key==='Escape')navigate(-1)
+})
+
 switchMode(0);requestAnimationFrame(frame)
 if(location.protocol==='file:')$('#save').hidden=true
 </script></html>
