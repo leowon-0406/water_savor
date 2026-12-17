@@ -115,7 +115,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],T=THREE,V=T.Vector3,view=$('#view')
-let mode=0,zone=3,under=true,miss=false,vol=9,h=11,v=.623,clock=-1,last=0,paused=false,angle=.39,tilt=.43,zoom=1
+let sandwich=false,mode=0,zone=3,under=true,miss=false,vol=9,h=11,v=.623,clock=-1,last=0,paused=false,angle=.39,tilt=.43,zoom=1
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true}),scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,400)
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
 const el=renderer.domElement;view.prepend(el)
@@ -386,7 +386,7 @@ let close=false;function pose(i){signalCue=false;follow=i===0&&!matchMedia("(pre
 all('[data-v]').forEach((b,i)=>b.onclick=()=>pose(i))
 const pages=[
 ['부력과 AI로 만드는 자동 투하 장치','AI가 잠긴 모형을 찾으면 로봇이 수조 가장자리를 따라 이동해 빨간 부력체를 보냅니다.','구조 조건',['AI 감지|수조를 가로로 3등분하고 모형의 몸통 위치를 읽습니다.','신호 전달|엔트리가 구역 번호를 받아 핑퐁의 노란색 신호로 전달합니다.','자동 투하|SPIKE 컬러 센서가 신호를 읽고 모터가 발사대를 옮깁니다.','결과 확인|5초 뒤 같은 구역에 부력체가 없으면 신호를 다시 보냅니다.']],
-['스티로폼 몇 조각이면 뜰까?','한 조각은 3 × 3 × 1 cm입니다. 27 g 모형을 띄울 수 있는 최소 조각 수를 찾아보세요.','부력 실험',['모형|질량 27 g, 부피 16 cm³인 찰흙 모형을 가정합니다.','아르키메데스 원리|부력은 밀어낸 물의 무게와 같습니다. F = ρgV','스티로폼|밀도를 0.02 g/cm³로 가정하면 9 cm³ 한 조각은 0.18 g입니다.','판정 기준|최대 부력이 전체 무게보다 크면 떠오른 뒤 평형을 이룹니다.']],
+['스티로폼 몇 조각이면 뜰까?','한 조각은 3 × 3 × 1 cm입니다. 27 g 모형을 띄울 수 있는 최소 조각 수를 찾아보세요.','부력 실험',['모형|질량 27 g, 부피 16 cm³인 찰흙 모형을 가정합니다.','아르키메데스 원리|부력은 밀어낸 물의 무게와 같습니다. F = ρgV','스티로폼|밀도를 0.02 g/cm³로 가정하면 9 cm³ 한 조각은 0.18 g입니다.','판정 기준|수평 자세를 고정하고 몸통 단면적을 일정하게 가정합니다. 뜬 뒤에는 부력과 무게가 같습니다.']],
 ['25 cm를 넘지 않는 최대 속력은?','파란 궤적은 발사점에서 25 cm 지점에 닿는 한계입니다. 높이와 수평 속력을 바꿔 보세요.','수평 발사',['낙하 시간|h = ½gt² → t = √(2h/g)　높이 h는 m로 환산하고 g = 9.8 m/s²를 씁니다.','수조 안에 떨어질 조건|수평 이동 거리 vt ≤ x가 되어야 합니다. 발사점부터의 한계 거리 x는 0.25 m입니다.','최대 수평 속력|vₘₐₓ = x ÷ t = x × √(g / 2h)　공기 저항과 수조 턱을 무시한 이론값입니다.','실험 기록|높이 11 cm에서 2 g 부표의 평균 이동 거리는 12.30 cm, 평균 수평 속력은 0.623 m/s였습니다.']]]
 const picks=(id,title,items,k)=>'<div><label>'+title+'</label><div class="buttons">'+items.map((s,i)=>'<button data-key="'+id+'" data-i="'+i+'" class="'+(i===k?'on':'')+'">'+s+'</button>').join('')+'</div></div>'
 const slider=(id,text,min,max,step,num)=>'<div><label>'+text+'<output id="'+id+'Out"></output></label><input aria-label="'+text+'" type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+num+'"></div>'
@@ -399,12 +399,12 @@ function panel(){
  $('section').innerHTML=list.map((s,i)=>'<div><b>0'+(i+1)+'　'+s.split('|')[0]+'</b><p>'+s.split('|')[1]+'</p></div>').join('')
  $('aside').innerHTML='<div class="line"><h2>'+name+'</h2><button id="reset">↺ 초기화</button></div>'+
  [picks('zone','모형 위치',['1구역','2구역','3구역'],zone-1)+picks('state','모형 상태',['수면에 뜸','바닥에 잠김'],+under)+picks('miss','첫 투하 상황',['목표 구역','다른 구역'],+miss),
- picks('vol','스티로폼 부착량',['0조각','1조각','2조각'],vol/9)+'<div>한 조각 3 × 3 × 1 cm<output id="amountOut"></output></div>'+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
+ picks('vol','스티로폼 부착량',['0조각','1조각','2조각'],vol/9)+(vol===18?picks('placement','부착 위치',['아래 두 장','위아래 한 장씩'],+sandwich):'')+'<div>한 조각 3 × 3 × 1 cm<output id="amountOut"></output></div>'+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
  slider('high','수면 위 높이',10,14,.5,h)+slider('speed','수평 속력',.2,1.8,.001,v)+'<button id="limit">25 cm에 맞추기</button>'][mode]+
  '<div class="read"></div><p id="note"></p><div><button id="run"></button></div>'
  all('[data-guess]').forEach((b,i)=>b.onclick=()=>{restart();guess=!!i;b.classList.add('on');$('#run').click()})
- $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=9;h=11;v=.623;switchMode(mode)}
- all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'vol':vol=i*9}restart();panel()})
+ $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=9;sandwich=false;h=11;v=.623;switchMode(mode)}
+ all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'placement':sandwich=!!i;break;case'vol':vol=i*9}restart();panel()})
  all('aside input').forEach(a=>a.oninput=()=>{{h=+$('#high').value;if(a.id==='speed')v=+$('#speed').value}restart()})
  if(mode===2)$('#limit').onclick=()=>{v=.25/Math.sqrt(2*h/980);restart();panel()}
  $('#run').onclick=()=>{if(clock<0||clock>=end()){clock=0;paused=false;last=performance.now()}else {paused=!paused;last=performance.now()}}
@@ -477,10 +477,13 @@ function frame(ms){
  display([['엔트리 신호',under&&t>=1?zone+'번 · '+(retry?'재전송':'전송'):'대기'],['부력체 위치',retry?(hit?wrong+' · '+zone+'구역':wrong+'구역'):hit?(miss?wrong:zone)+'구역':'미투하'],['상태',clock<0?'준비':!under?'관찰 중':good?'구역 일치':hit?'재확인 '+Math.ceil(6-t)+'초':t<1?'분석 중':'작동 중']],msg,clock<0?-1:!under||t<1?0:hit?3:launch< -2.5?1:2)
  }else if(mode===1){
  const mass=27+.02*vol,total=16+vol,up=total>mass
- const surface=14-1.05-vol/9
- const final=up?surface+(total-mass)/9:1.45
+ // Fixed horizontal posture. Approximate the body with a uniform 2.1 cm layer.
+ const split=up&&sandwich
+ const surface=waterLevel-1.05-(split?1:0)
+ const area=split?9:16/2.1
+ const final=up?surface+(total-mass)/area:Math.max(1.45,1.05+vol/9)
  const pos=up?7+(surface-7)*ease(t/1.85)+(final-surface)*ease((t-1.85)/.95):7+(final-7)*ease(t/2)
- const load=total-9*Math.max(0,pos-surface)
+ const load=total-area*Math.max(0,pos-surface)
  forces.visible=true
  single.visible=vol===9;sheets.visible=vol===18
  single.position.set(4.7,pos+2.75,0);sheets.position.copy(single.position)
@@ -496,10 +499,14 @@ function frame(ms){
  upArrow.position.y=downArrow.position.y=pos
  upArrow.setLength(load*.21,1.2,1);downArrow.setLength(mass*.21,1.2,1)
  buoy.position.y=pos+load*.15;weight.position.y=pos-mass*.15
- human.position.set(0,pos,0);human.rotation.y=-1.57
- pad.visible=vol>0;pad.children.forEach((piece,i)=>piece.visible=i<vol/9);pad.position.set(0,pos+1.05,0)
+ human.position.set(0,pos,0);human.rotation.set(0,-1.57,0)
+ pad.visible=vol>0;pad.position.set(-.8,pos,0)
+ pad.children.forEach((piece,i)=>{
+  piece.visible=i<vol/9
+  piece.position.y=split&&i===1?1.55:-1.55-i
+ })
  put('#amountOut','총 '+vol+' cm³')
- display([['모형 가정','27 g · 16 cm³'],['완전 침수 시 부력',(total*.0098).toFixed(3)+' N'],['무게',(mass*.0098).toFixed(3)+' N'],['시뮬레이션',done?result:clock<0?'예상 선택':'관찰 중']],done?feedback+(up?'떠오르면서 잠긴 부피가 줄어 부력과 무게가 같아졌어요.':'완전히 잠겨도 부력이 무게보다 작아요. 한 조각을 더 붙여 보세요.'):clock<0?'모형과 부력재가 완전히 잠겼을 때의 두 힘을 비교해 보세요.':up?(t<1.85?'부력이 무게보다 커서 위로 움직여요.':'스티로폼 일부가 수면 위로 나와 부력이 줄어들어요.'):'무게가 부력보다 커서 아래로 움직여요.',done?3:1)
+ display([['모형 가정','27 g · 16 cm³'],['완전 침수 시 부력',(total*.0098).toFixed(3)+' N'],['무게',(mass*.0098).toFixed(3)+' N'],['시뮬레이션',done?result:clock<0?'예상 선택':'관찰 중']],done?feedback+(up?(split?'위쪽 부력재가 수면 위로 나오고 몸통은 물속에 남아요.':'두 장이 몸통을 받쳐 몸의 일부가 수면 위로 나와요.'):'완전히 잠겨도 부력이 무게보다 작아요. 한 조각을 더 붙여 보세요.'):clock<0?'모형과 부력재가 완전히 잠겼을 때의 두 힘을 비교해 보세요.':up?(t<1.85?'부력이 무게보다 커서 위로 움직여요.':'물에 잠긴 부피가 줄어 부력이 줄어들어요.'):'무게가 부력보다 커서 아래로 움직여요.',done?3:1)
  }else{
  put('#highOut',h.toFixed(1)+' cm');put('#speedOut',v.toFixed(3)+' m/s')
  launch=clock<0?-1:t*.78/1.7;y=h+14;d=range;from=-12.5
