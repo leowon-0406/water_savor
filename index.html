@@ -344,7 +344,7 @@ function effects(t,launch,d,from,x){
  locator.position.set(x,14.24,1)
  locator.scale.setScalar(1+.5*(1-ease((t-1)/.45)))
  const age=launch-.78
- splashes.visible=ripples.visible=mode!==1&&age>=0&&age<1.6&&d<=25
+ splashes.visible=ripples.visible=mode!==1&&age>=0&&age<1.6&&d<=25+1e-9
  if(splashes.visible){
  splashes.position.set(rail.position.x,14.18,from+d)
  ripples.position.copy(splashes.position)
@@ -388,7 +388,7 @@ all('[data-v]').forEach((b,i)=>b.onclick=()=>pose(i))
 const pages=[
 ['부력과 AI로 만드는 자동 투하 장치','AI가 잠긴 모형을 찾으면 로봇이 수조 가장자리를 따라 이동해 빨간 부력체를 보냅니다.','구조 조건',['AI 감지|수조를 가로로 3등분하고 모형의 몸통 위치를 읽습니다.','신호 전달|엔트리가 구역 번호를 받아 핑퐁의 노란색 신호로 전달합니다.','자동 투하|SPIKE 컬러 센서가 신호를 읽고 모터가 발사대를 옮깁니다.','결과 확인|5초 뒤 같은 구역에 부력체가 없으면 신호를 다시 보냅니다.']],
 ['스티로폼 몇 조각이면 뜰까?','한 조각은 3 × 3 × 1 cm입니다. 27 g 모형을 띄울 수 있는 최소 조각 수를 찾아보세요.','부력 실험',['모형|질량 27 g, 부피 16 cm³인 찰흙 모형을 가정합니다.','아르키메데스 원리|부력은 밀어낸 물의 무게와 같습니다. F = ρgV','스티로폼|밀도를 0.02 g/cm³로 가정하면 9 cm³ 한 조각은 0.18 g입니다.','판정 기준|최대 부력이 전체 무게보다 크면 떠오른 뒤 평형을 이룹니다.']],
-['수면의 어디에 떨어질까?','발사 높이와 수평 속력을 바꿔 수조 중앙인 12.5 cm 지점을 겨냥합니다.','수평 발사',['낙하 시간|수직 초기 속력이 0이면 t = √(2h/g)입니다.','수평 거리|수평 속력이 일정할 때 이동 거리는 x = vt입니다.','실험 기록|2 g 조각(3×3×2 cm)의 평균 거리는 12.3 cm, 수평 평균 속력은 0.623 m/s입니다.','차이의 원인|발사 각도, 기준점, 공기 저항, 영상 측정 오차를 점검합니다.']]]
+['수조 끝을 넘지 않는 최대 속력은?','파란 궤적은 수조 끝(25 cm)에 닿는 한계입니다. 높이와 수평 속력을 바꿔 보세요.','수평 발사',['낙하 시간|h = ½gt² → t = √(2h/g)　높이 h는 m로 환산하고 g = 9.8 m/s²를 씁니다.','수조 안에 떨어질 조건|수평 이동 거리 vt ≤ x가 되어야 합니다. 수조 끝까지의 거리 x는 0.25 m입니다.','최대 수평 속력|vₘₐₓ = x ÷ t = x × √(g / 2h)　공기 저항과 수조 턱을 무시한 이론값입니다.','실험 기록|높이 11 cm에서 2 g 부표의 평균 이동 거리는 12.30 cm, 평균 수평 속력은 0.623 m/s였습니다.']]]
 const picks=(id,title,items,k)=>'<div><label>'+title+'</label><div class="buttons">'+items.map((s,i)=>'<button data-key="'+id+'" data-i="'+i+'" class="'+(i===k?'on':'')+'">'+s+'</button>').join('')+'</div></div>'
 const slider=(id,text,min,max,step,num)=>'<div><label>'+text+'<output id="'+id+'Out"></output></label><input aria-label="'+text+'" type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+num+'"></div>'
 function panel(){
@@ -401,12 +401,13 @@ function panel(){
  $('aside').innerHTML='<div class="line"><h2>'+name+'</h2><button id="reset">↺ 초기화</button></div>'+
  [picks('zone','모형 위치',['1구역','2구역','3구역'],zone-1)+picks('state','모형 상태',['수면에 뜸','바닥에 잠김'],+under)+picks('miss','첫 투하 상황',['목표 구역','다른 구역'],+miss),
  picks('vol','스티로폼 부착량',['0조각','1조각','2조각'],vol/9)+'<div>한 조각 3 × 3 × 1 cm<output id="amountOut"></output></div>'+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
- slider('high','수면 위 높이',10,14,.5,h)+slider('speed','수평 속력',.2,1.68,.001,v)][mode]+
+ slider('high','수면 위 높이',10,14,.5,h)+slider('speed','수평 속력',.2,1.8,.001,v)+'<button id="limit">수조 끝에 맞추기</button>'][mode]+
  '<div class="read"></div><p id="note"></p><div><button id="run"></button></div>'
  all('[data-guess]').forEach((b,i)=>b.onclick=()=>{restart();guess=!!i;b.classList.add('on');$('#run').click()})
  $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=9;h=11;v=.623;switchMode(mode)}
  all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'vol':vol=i*9}restart();panel()})
- all('aside input').forEach(a=>a.oninput=()=>{{h=+$('#high').value;v=+$('#speed').value}restart()})
+ all('aside input').forEach(a=>a.oninput=()=>{{h=+$('#high').value;if(a.id==='speed')v=+$('#speed').value}restart()})
+ if(mode===2)$('#limit').onclick=()=>{v=.25/Math.sqrt(2*h/980);restart();panel()}
  $('#run').onclick=()=>{if(clock<0||clock>=end()){clock=0;paused=false;last=performance.now()}else {paused=!paused;last=performance.now()}}
 }
 function end(){return mode===0?(under?(miss?11.6:6.5):2):mode===1?3:2.5}
@@ -504,11 +505,15 @@ function frame(ms){
  put('#highOut',h.toFixed(1)+' cm');put('#speedOut',v.toFixed(3)+' m/s')
  launch=clock<0?-1:t*.78/1.7;y=h+14;d=range;from=-12.5
  arc.children.forEach((o,i)=>{let a=i/22;o.position.set(0,y-h*a*a,from+d*a-2.5*clamp(-launch/.23))})
- display([['낙하 시간',time.toFixed(3)+' 초'],['이론 착수 거리',range.toFixed(2)+' cm'],['중앙 목표 속력',(0.125/time).toFixed(3)+' m/s'],['중앙과의 차이',Math.abs(range-12.5).toFixed(2)+' cm']],(Math.abs(range-12.5)<.1?'중앙에 도달합니다.':range<12.5?'중앙보다 짧습니다.':'중앙을 지납니다.')+' 보라색은 설정 궤적, 주황 점은 실측 평균 12.30 cm, 파란 궤적은 높이 11 cm에서 25 cm에 도달하는 이론값(1.67 m/s)입니다.',1)
+ const vmax=.25/time,over=v>vmax
+ reference.children.slice(0,26).forEach((o,i)=>o.position.y=y-h*(i/25)**2)
+ const verdict=over?'수조 끝을 '+(range-25).toFixed(2)+' cm 넘어요.':v===vmax?'수조 끝에 닿아요.':'수조 끝까지 '+(25-range).toFixed(2)+' cm 남아요.'
+ display([['낙하 시간 t',time.toFixed(3)+' 초'],['최대 수평 속력',vmax.toFixed(3)+' m/s'],['수평 거리 vt',range.toFixed(2)+' cm'],['수조 끝 x','25.00 cm']],verdict+' 파랑은 최대 속력, 보라는 설정 속력, 주황 점은 실측 평균이에요.',2)
  }
  if(mode!==1){
  let a=clamp(launch/.78),landed=launch>=.78
- lever.rotation.y=-.45+1.35*Math.sin(Math.PI*clamp((launch+.24)/.55));foam.position.set(rail.position.x,landed?14.55+.12*Math.sin(t*5):y-(y-14)*a*a,from+d*a-2.5*clamp(-launch/.23))
+ lever.rotation.y=-.45+1.35*Math.sin(Math.PI*clamp((launch+.24)/.55));foam.position.set(rail.position.x,landed&&mode===2&&d>25+1e-9?14-490*Math.pow(t*time/1.7,2)+h:landed?14.55+.12*Math.sin(t*5):y-(y-14)*a*a,from+d*a-2.5*clamp(-launch/.23))
+ if(mode===2&&d>25+1e-9&&landed){foam.position.z=from+d*t/1.7;foam.visible=foam.position.y>0}
  foam.rotation.x=landed?.16*Math.exp(-4*(launch-.78))*Math.sin(16*(launch-.78)):0
  }
  effects(t,launch,d,from,x)
