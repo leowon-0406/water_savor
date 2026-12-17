@@ -40,9 +40,27 @@ aside{gap:12px;padding:18px}#note{min-height:3em}
 .guided #bottom{display:none}.guided #bottom span{font-size:13px;padding:4px 12px;background:#ffffffeb;color:#0c4653;font-weight:bold}
 .guided #view:has(#meter:not([hidden])) #bottom{display:none}
 @media(max-width:640px){#view #cues button{padding:5px 7px;font-size:12px}}
+#cinema{border:0;border-radius:18px;padding:0;width:min(1050px,95vw);max-height:96dvh;color:#103f38}#cinema::backdrop{background:#041c25df}
+.filmbar{display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}.filmbar h2{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:18px}.filmbar label{margin:0 auto 0 0;cursor:pointer}.filmbar input{width:auto;vertical-align:middle}
+#screen{background:radial-gradient(ellipse at top,#174857,#071e29);color:white;display:grid;place-items:center;height:min(65dvh,56vw,590px);min-height:235px}
+#player{width:100%;height:100%;min-height:0;max-height:max(235px,min(65dvh,56vw,590px));background:#000}
+#emptyFilm{text-align:center;padding:12px}#emptyFilm p{color:#b5d6dd;margin:6px 0 18px}#browse{background:#8debc8;border:none;color:#093836;padding:12px 25px}#filmState{padding:0 20px 16px;font-size:14px}
+#filmButton{background:#edf6f4;color:#085645;white-space:nowrap}
+@media(max-width:1100px){nav small{display:none}nav{gap:6px}nav strong{margin-right:auto}}
+@media(max-width:620px){#filmButton{order:-2}.filmbar{padding:10px;gap:6px}.filmbar button,.filmbar label{font-size:12px;padding:6px}#emptyFilm h2{font-size:17px}nav strong{font-size:19px}#tour{padding:8px}}
 </style>
-<header><nav><strong><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#087851" rx="12"/><path d="M7 17q6-6 13 0t13 0M7 25q6-6 13 0t13 0" fill="none" stroke="white" stroke-width="3"/></svg>Aqua Lab</strong><small>과학 1팀　/　부력과 AI</small><button class="on" data-m="0">AI 구조 시연</button><button data-m="1">부력 실험</button><button data-m="2">수평 발사</button><a href="./index.html" download="Aqua-Lab.html" id="save">↓ 오프라인 저장</a><button id="tour">발표 시작  →</button></nav></header>
-<main><div id="guide"><div id="chapters"></div><div id="controls"><button id="full">전체 화면</button><button id="prev">← 이전</button><button id="next"></button></div><h2 id="topic"></h2><p id="explain"></p><div id="tips">← → 장면 이동　 ·　Space 재생 / 정지　 ·　R 다시 보기</div></div><div class="line"><div><h1></h1><p id="sub"></p></div><a class="jump" href="#story">탐구 과정 보기 ↓</a></div>
+<header><nav><strong><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#087851" rx="12"/><path d="M7 17q6-6 13 0t13 0M7 25q6-6 13 0t13 0" fill="none" stroke="white" stroke-width="3"/></svg>Aqua Lab</strong><small>과학 1팀　/　부력과 AI</small><button class="on" data-m="0">AI 구조 시연</button><button data-m="1">부력 실험</button><button data-m="2">수평 발사</button><a href="./index.html" download="Aqua-Lab.html" id="save">↓ 오프라인 저장</a><button id="filmButton">▶ 실험 영상</button><button id="tour">발표 시작  →</button></nav></header>
+<dialog id="cinema" aria-labelledby="filmTitle">
+<div class="filmbar"><h2 id="filmTitle">실험 영상</h2><button id="dismiss">닫기　×</button></div>
+<div id="screen">
+<video id="player" controls playsinline hidden></video>
+<div id="emptyFilm"><div style="font-size:40px;color:#7be4c2">▷</div><h2>실험 영상을 여기에 놓으세요</h2><p>이 기기에서 MP4 또는 WebM 파일을 선택하세요.</p><button id="browse">영상 선택</button></div>
+</div>
+<input type="file" id="movieFile" accept="video/*,.mp4,.webm" hidden>
+<div class="filmbar"><button id="replaceFilm">영상 변경</button><label><input type="checkbox" id="rememberFilm"> 이 브라우저에 저장</label><button id="forgetFilm">영상 제거</button></div>
+<p id="filmState" role="status">선택한 영상은 서버로 전송되지 않습니다.</p>
+</dialog>
+<main><div id="guide"><div id="chapters"></div><div id="controls"><button id="full">전체 화면</button><button id="prev">← 이전</button><button id="next"></button></div><h2 id="topic"></h2><p id="explain"></p><div id="tips">← → 장면 이동　 ·　Space 재생 / 정지　 ·　R 다시 보기　 ·　V 실험 영상</div></div><div class="line"><div><h1></h1><p id="sub"></p></div><a class="jump" href="#story">탐구 과정 보기 ↓</a></div>
 <article><div id="view"><div id="top"><b>3D 수조</b><button data-v="0" class="on">입체</button><button data-v="1">정면</button><button data-v="2">측면</button><button data-v="3">위</button><button data-v="4">장치 확대</button></div><div id="meter" hidden><div>↑ 부력<span><i></i></span><b></b></div><div>↓ 무게<span><i></i></span><b></b></div><small></small></div><input id="seek" aria-label="시연 시간" type="range" min="0" max="1000" value="0"><div id="cues"></div><div id="bottom"><span>드래그로 회전　·　휠로 확대</span></div></div><aside></aside></article>
 <section></section>
 <div id="story">
@@ -368,6 +386,7 @@ const trace=group()
 for(let i=0;i<22;i++)ball(trace,0xf74822,0,25-11*(i/22)**2,-12.5+12.3*i/22,.115)
 function frame(ms){
  requestAnimationFrame(frame)
+ if(cinema.open){last=ms;return}
  if(!paused&&clock>=0)clock=Math.min(end(),clock+Math.max(0,ms-last)/1000)
  last=ms
  let t=Math.max(clock,0),x=14*(zone-2),time=Math.sqrt(2*h/980),range=100*v*time
@@ -476,7 +495,68 @@ document.onfullscreenchange=()=>put('#full',document.fullscreenElement?'축소':
 $('#tour').onclick=()=>navigate(page<0?0:-1)
 $('#prev').onclick=()=>navigate(page-1)
 $('#next').onclick=()=>navigate(page===topics.length-1?-1:page+1)
+const cinema=$('#cinema'),player=$('#player'),picker=$('#movieFile'),remember=$('#rememberFilm')
+let film=null,blobURL='',generation=0
+const stateFilm=text=>$('#filmState').textContent=text
+function saveFilm(action,file){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('aqua-lab-video',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('media')
+ req.onerror=()=>reject(req.error)
+ req.onsuccess=()=>{
+ const db=req.result,tx=db.transaction('media',action==='get'?'readonly':'readwrite'),store=tx.objectStore('media')
+ const op=action==='put'?store.put(file,'clip'):store[action]('clip')
+ tx.oncomplete=()=>{db.close();resolve(op.result)}
+ tx.onabort=()=>{db.close();reject(tx.error)}
+ }
+ })
+}
+async function persist(){
+ const token=generation,keep=remember.checked&&film
+ stateFilm(keep?'저장 중…':'저장 설정 변경 중…')
+ try{
+ await saveFilm(keep?'put':'delete',film)
+ if(token===generation)stateFilm(keep?'이 브라우저에 저장됨 · 서버로 전송하지 않음':'저장된 영상 없음 · 이 기기의 원본 파일은 유지됩니다.')
+ }catch{
+ if(token===generation){remember.checked=!keep;stateFilm('저장 설정을 바꾸지 못했어요. 브라우저 저장 권한과 여유 공간을 확인하세요.')}
+ }
+}
+function setFilm(file){
+ generation++;player.pause();player.removeAttribute('src');player.load()
+ if(blobURL)URL.revokeObjectURL(blobURL)
+ film=file;blobURL=file?URL.createObjectURL(file):''
+ $('#filmTitle').textContent=file?file.name:'실험 영상'
+ player.hidden=!file;$('#emptyFilm').hidden=!!file
+ $('#replaceFilm').disabled=$('#forgetFilm').disabled=remember.disabled=!file
+ if(file){player.src=blobURL;player.onerror=()=>{if(player.error&&film)stateFilm('재생할 수 없는 파일입니다. H.264 MP4 또는 WebM 영상을 선택하세요.')}}
+}
+function chooseFilm(file){
+ if(!file)return
+ if(!file.type.startsWith('video/')&&!/\.(mp4|webm)$/i.test(file.name)){stateFilm('영상 파일을 선택하세요.');return}
+ setFilm(file)
+ if(remember.checked)persist()
+ else stateFilm('현재 탭에서만 재생합니다. 새로고침 후에도 보려면 저장을 선택하세요.')
+}
+setFilm(null)
+const startup=generation
+saveFilm('get').then(f=>{if(f&&generation===startup){setFilm(f);remember.checked=true;stateFilm('이 브라우저에서 불러온 영상입니다.')}}).catch(()=>stateFilm('이 브라우저에서는 저장 없이 재생할 수 있습니다.'))
+remember.onchange=persist
+$('#forgetFilm').onclick=()=>{const saved=remember.checked;remember.checked=false;setFilm(null);if(saved)persist();else stateFilm('영상을 제거했습니다.')}
+$('#browse').onclick=$('#replaceFilm').onclick=()=>picker.click()
+picker.onchange=()=>{chooseFilm(picker.files[0]);picker.value=''}
+cinema.ondragover=e=>e.preventDefault()
+cinema.ondrop=e=>{e.preventDefault();chooseFilm(e.dataTransfer.files[0])}
+$('#filmButton').onclick=()=>{if(clock>=0)paused=true;cinema.showModal()}
+$('#dismiss').onclick=()=>cinema.close()
+cinema.onclose=()=>{player.pause();last=performance.now()}
 document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.code==='KeyV'&&!e.repeat){e.preventDefault();cinema.open?cinema.close():$('#filmButton').click()}
+ else if(cinema.open&&film&&e.code==='Space'&&e.target!==player&&e.target!==remember){e.preventDefault();if(!e.repeat)player.paused?player.play().catch(()=>{}):player.pause()}
+})
+
+document.addEventListener('keydown',e=>{
+ if(cinema.open||e.code==='KeyV')return
  if(page<0||e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)$('#run').click()}
  if(e.code==='KeyR'){restart();$('#run').click()}
