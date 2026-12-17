@@ -54,6 +54,7 @@ aside{gap:12px;padding:18px}#note{min-height:3em}
 @media(max-width:620px){#filmButton{order:-2}.filmbar{padding:10px;gap:6px}.filmbar button,.filmbar label{font-size:12px;padding:6px}#emptyFilm h2{font-size:17px}#tour{padding:8px}}
 #pingInfo{position:absolute;top:15%;left:50%;transform:translateX(-50%);background:#103f49;color:white;padding:7px 15px;border-radius:20px;white-space:nowrap;font-weight:bold;pointer-events:none}
 @media(max-width:650px){#view #top button{padding:6px;font-size:12px}#pingInfo{font-size:12px}#view #cues button{padding:5px}}
+.playrow{display:flex;gap:8px;align-items:stretch}.playrow #run{flex:1;width:auto;padding:10px 4px}.playrow select{font-family:inherit;font-size:14px;font-weight:600;background:#edf6f3;color:#095840;border:1px solid #bfdad1;border-radius:10px;padding:0 6px;cursor:pointer}
 </style>
 <header><nav><small>과학 1팀　/　부력과 AI</small><button class="on" data-m="0">AI 구조 시연</button><button data-m="1">부력 실험</button><button data-m="2">수평 발사</button><a href="./index.html" download="부력과-AI.html" id="save">↓ 오프라인 저장</a><button id="filmButton">▶ 실험 영상</button><button id="tour">발표 시작  →</button></nav></header>
 <dialog id="cinema" aria-labelledby="filmTitle">
@@ -115,6 +116,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],T=THREE,V=T.Vector3,view=$('#view')
+let playbackRate=1
 let mode=0,zone=3,under=true,miss=false,vol=9,h=11,v=.623,clock=-1,last=0,paused=false,angle=.39,tilt=.43,zoom=1
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true}),scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,400)
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
@@ -401,12 +403,14 @@ function panel(){
  [picks('zone','모형 위치',['1구역','2구역','3구역'],zone-1)+picks('state','모형 상태',['수면에 뜸','바닥에 잠김'],+under)+picks('miss','첫 투하 상황',['목표 구역','다른 구역'],+miss),
  picks('vol','스티로폼 부착량',['0조각','1조각','2조각'],vol/9)+'<div>한 조각 3 × 3 × 1 cm<output id="amountOut"></output></div>'+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
  slider('high','수면 위 높이',10,14,.5,h)+slider('speed','수평 속력',.2,1.8,.001,v)+'<button id="limit">25 cm에 맞추기</button>'][mode]+
- '<div class="read"></div><p id="note"></p><div><button id="run"></button></div>'
+ '<div class="read"></div><p id="note"></p><div class="playrow"><button id="run"></button><select id="rate" aria-label="데모 재생 속도" title="재생 속도"><option value="1">1배속</option><option value="0.75">0.75배속</option><option value="0.5">0.5배속</option><option value="0.25">0.25배속</option></select></div>'
  all('[data-guess]').forEach((b,i)=>b.onclick=()=>{restart();guess=!!i;b.classList.add('on');$('#run').click()})
  $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=9;h=11;v=.623;switchMode(mode)}
  all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'vol':vol=i*9}restart();panel()})
  all('aside input').forEach(a=>a.oninput=()=>{{h=+$('#high').value;if(a.id==='speed')v=+$('#speed').value}restart()})
  if(mode===2)$('#limit').onclick=()=>{v=.25/Math.sqrt(2*h/980);restart();panel()}
+ $('#rate').value=String(playbackRate)
+ $('#rate').onchange=e=>{playbackRate=Number(e.target.value)}
  $('#run').onclick=()=>{if(clock<0||clock>=end()){clock=0;paused=false;last=performance.now()}else {paused=!paused;last=performance.now()}}
 }
 function end(){return mode===0?(under?(miss?11.6:6.5):2):mode===1?3:2.5}
@@ -446,7 +450,7 @@ for(let i=0;i<22;i++)ball(trace,0xf74822,0,25-11*(i/22)**2,-12.5+12.3*i/22,.115)
 function frame(ms){
  requestAnimationFrame(frame)
  if(cinema.open){last=ms;return}
- if(!paused&&clock>=0)clock=Math.min(end(),clock+Math.max(0,ms-last)/1000)
+ if(!paused&&clock>=0)clock=Math.min(end(),clock+playbackRate*Math.max(0,ms-last)/1000)
  last=ms
  let t=Math.max(clock,0),x=14*(zone-2),time=Math.sqrt(2*h/980),range=100*v*time
  const waves=water.geometry.attributes.position
@@ -592,7 +596,7 @@ document.addEventListener('keydown',e=>{
 
 document.addEventListener('keydown',e=>{
  if(cinema.open||e.code==='KeyV')return
- if(page<0||e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return
+ if(page<0||e.target.tagName==='SELECT'||e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)$('#run').click()}
  if(e.code==='KeyR'){restart();$('#run').click()}
  if(e.key==='ArrowRight')$('#next').click()
