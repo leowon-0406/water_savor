@@ -115,7 +115,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],T=THREE,V=T.Vector3,view=$('#view')
-let sandwich=false,mode=0,zone=3,under=true,miss=false,vol=9,h=11,v=.623,clock=-1,last=0,paused=false,angle=.39,tilt=.43,zoom=1
+let mode=0,zone=3,under=true,miss=false,vol=9,h=11,v=.623,clock=-1,last=0,paused=false,angle=.39,tilt=.43,zoom=1
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true}),scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,400)
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
 const el=renderer.domElement;view.prepend(el)
@@ -399,12 +399,12 @@ function panel(){
  $('section').innerHTML=list.map((s,i)=>'<div><b>0'+(i+1)+'　'+s.split('|')[0]+'</b><p>'+s.split('|')[1]+'</p></div>').join('')
  $('aside').innerHTML='<div class="line"><h2>'+name+'</h2><button id="reset">↺ 초기화</button></div>'+
  [picks('zone','모형 위치',['1구역','2구역','3구역'],zone-1)+picks('state','모형 상태',['수면에 뜸','바닥에 잠김'],+under)+picks('miss','첫 투하 상황',['목표 구역','다른 구역'],+miss),
- picks('vol','스티로폼 부착량',['0조각','1조각','2조각'],vol/9)+(vol===18?picks('placement','부착 위치',['아래 두 장','위아래 한 장씩'],+sandwich):'')+'<div>한 조각 3 × 3 × 1 cm<output id="amountOut"></output></div>'+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
+ picks('vol','스티로폼 부착량',['0조각','1조각','2조각'],vol/9)+'<div>한 조각 3 × 3 × 1 cm<output id="amountOut"></output></div>'+'<div><label>놓으면 어떻게 될까요?</label><div class="buttons"><button data-guess="0">가라앉는다</button><button data-guess="1">떠오른다</button></div></div>',
  slider('high','수면 위 높이',10,14,.5,h)+slider('speed','수평 속력',.2,1.8,.001,v)+'<button id="limit">25 cm에 맞추기</button>'][mode]+
  '<div class="read"></div><p id="note"></p><div><button id="run"></button></div>'
  all('[data-guess]').forEach((b,i)=>b.onclick=()=>{restart();guess=!!i;b.classList.add('on');$('#run').click()})
- $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=9;sandwich=false;h=11;v=.623;switchMode(mode)}
- all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'placement':sandwich=!!i;break;case'vol':vol=i*9}restart();panel()})
+ $('[id=reset]').onclick=()=>{if(page>=0)return navigate(page);zone=3;miss=false;under=true;vol=9;h=11;v=.623;switchMode(mode)}
+ all('[data-key]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;switch(b.dataset.key){case'zone':zone=i+1;break;case'state':under=!!i;break;case'miss':miss=!!i;break;case'vol':vol=i*9}restart();panel()})
  all('aside input').forEach(a=>a.oninput=()=>{{h=+$('#high').value;if(a.id==='speed')v=+$('#speed').value}restart()})
  if(mode===2)$('#limit').onclick=()=>{v=.25/Math.sqrt(2*h/980);restart();panel()}
  $('#run').onclick=()=>{if(clock<0||clock>=end()){clock=0;paused=false;last=performance.now()}else {paused=!paused;last=performance.now()}}
@@ -478,7 +478,7 @@ function frame(ms){
  }else if(mode===1){
  const mass=27+.02*vol,total=16+vol,up=total>mass
  // Fixed horizontal posture. Approximate the body with a uniform 2.1 cm layer.
- const split=up&&sandwich
+ const split=vol===18
  const surface=waterLevel-1.05-(split?1:0)
  const area=split?9:16/2.1
  const final=up?surface+(total-mass)/area:Math.max(1.45,1.05+vol/9)
@@ -503,10 +503,10 @@ function frame(ms){
  pad.visible=vol>0;pad.position.set(-.8,pos,0)
  pad.children.forEach((piece,i)=>{
   piece.visible=i<vol/9
-  piece.position.y=split&&i===1?1.55:-1.55-i
+  piece.position.y=i===1?1.55:-1.55
  })
  put('#amountOut','총 '+vol+' cm³')
- display([['모형 가정','27 g · 16 cm³'],['완전 침수 시 부력',(total*.0098).toFixed(3)+' N'],['무게',(mass*.0098).toFixed(3)+' N'],['시뮬레이션',done?result:clock<0?'예상 선택':'관찰 중']],done?feedback+(up?(split?'위쪽 부력재가 수면 위로 나오고 몸통은 물속에 남아요.':'두 장이 몸통을 받쳐 몸의 일부가 수면 위로 나와요.'):'완전히 잠겨도 부력이 무게보다 작아요. 한 조각을 더 붙여 보세요.'):clock<0?'모형과 부력재가 완전히 잠겼을 때의 두 힘을 비교해 보세요.':up?(t<1.85?'부력이 무게보다 커서 위로 움직여요.':'물에 잠긴 부피가 줄어 부력이 줄어들어요.'):'무게가 부력보다 커서 아래로 움직여요.',done?3:1)
+ display([['모형 가정','27 g · 16 cm³'],['완전 침수 시 부력',(total*.0098).toFixed(3)+' N'],['무게',(mass*.0098).toFixed(3)+' N'],['시뮬레이션',done?result:clock<0?'예상 선택':'관찰 중']],done?feedback+(up?'위쪽 부력재가 수면 위로 나오고 몸통은 물속에 남아요.':'완전히 잠겨도 부력이 무게보다 작아요. 한 조각을 더 붙여 보세요.'):clock<0?'모형과 부력재가 완전히 잠겼을 때의 두 힘을 비교해 보세요.':up?(t<1.85?'부력이 무게보다 커서 위로 움직여요.':'물에 잠긴 부피가 줄어 부력이 줄어들어요.'):'무게가 부력보다 커서 아래로 움직여요.',done?3:1)
  }else{
  put('#highOut',h.toFixed(1)+' cm');put('#speedOut',v.toFixed(3)+' m/s')
  launch=clock<0?-1:t*.78/1.7;y=h+14;d=range;from=-12.5
